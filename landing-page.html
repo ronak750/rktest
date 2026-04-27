@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Intimates | Comfort, Redefined</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+    <style>
+        /* Custom CSS for effects and typography */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F5EFE6;
+            color: #4E423D;
+        }
+        
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 800 800' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .font-heading {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-heading {
+            font-size: clamp(2.8rem, 1.2rem + 5vw, 5.5rem);
+            line-height: 1.1;
+        }
+
+        .section-heading {
+            font-size: clamp(2rem, 1rem + 3vw, 3.5rem);
+            line-height: 1.2;
+        }
+
+        .glass-nav {
+            background: rgba(245, 239, 230, 0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(78, 66, 61, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #D4A59A, #8e6a61);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+        
+        .card-hover {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(78, 66, 61, 0.15);
+        }
+
+        .shimmer-button {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .shimmer-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: -1;
+        }
+
+        .shimmer-button:hover::after {
+            left: 150%;
+        }
+        
+        .smooth-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #d4a59a, transparent);
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .scrolling-wrapper {
+            animation: scroll 30s linear infinite;
+        }
+        
+        details > summary {
+            list-style: none;
+        }
+
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details[open] summary .plus-icon {
+            transform: rotate(45deg);
+        }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#F5EFE6',
+                        secondary: '#4E423D',
+                        accent: '#D4A59A',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    borderRadius: {
+                        '2xl': '1rem',
+                        '3xl': '1.5rem',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-primary text-secondary antialiased">
+
+    <!-- Glassmorphism Navbar -->
+    <nav id="navbar" class="glass-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <a href="#" class="font-serif text-2xl font-bold text-secondary">Aura Intimates</a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#features" class="text-secondary hover:text-accent transition-colors duration-300">Features</a>
+                        <a href="#collection" class="text-secondary hover:text-accent transition-colors duration-300">Collection</a>
+                        <a href="#reviews" class="text-secondary hover:text-accent transition-colors duration-300">Reviews</a>
+                        <a href="#faq" class="text-secondary hover:text-accent transition-colors duration-300">Fit Guide</a>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <a href="#cta" class="shimmer-button bg-secondary text-primary px-6 py-3 rounded-full font-medium transition-colors duration-300 hover:bg-opacity-90">Shop Now</a>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-secondary hover:text-accent focus:outline-none">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#features" class="block px-3 py-2 rounded-md text-base font-medium text-secondary hover:text-accent hover:bg-primary">Features</a>
+                <a href="#collection" class="block px-3 py-2 rounded-md text-base font-medium text-secondary hover:text-accent hover:bg-primary">Collection</a>
+                <a href="#reviews" class="block px-3 py-2 rounded-md text-base font-medium text-secondary hover:text-accent hover:bg-primary">Reviews</a>
+                <a href="#faq" class="block px-3 py-2 rounded-md text-base font-medium text-secondary hover:text-accent hover:bg-primary">Fit Guide</a>
+                <a href="#cta" class="block w-full text-left px-3 py-3 mt-2 rounded-md text-base font-medium bg-secondary text-primary">Shop Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative pt-40 pb-24 md:pt-48 md:pb-32 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div class="text-center md:text-left" data-aos="fade-up">
+                        <h1 class="font-heading hero-heading font-bold text-secondary">
+                            Comfort, <span class="gradient-text">Redefined.</span>
+                        </h1>
+                        <p class="mt-6 text-lg md:text-xl max-w-lg mx-auto md:mx-0 text-secondary/80">
+                            Discover intimates crafted for your body, designed for your life. Feel effortlessly beautiful, every single day.
+                        </p>
+                        <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                            <a href="#cta" class="shimmer-button bg-accent text-primary px-8 py-4 rounded-full font-bold text-lg transition-transform duration-300 hover:scale-105">Shop The Collection</a>
+                            <a href="#faq" class="bg-transparent border border-secondary/20 text-secondary px-8 py-4 rounded-full font-bold text-lg transition-transform duration-300 hover:scale-105 hover:bg-secondary/5">Find Your Fit</a>
+                        </div>
+                        <div class="mt-12 text-center md:text-left" data-aos="fade-up" data-aos-delay="100">
+                            <div class="flex justify-center md:justify-start -space-x-2">
+                                <img class="inline-block h-10 w-10 rounded-full ring-2 ring-primary" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop&q=80" alt="Customer photo 1">
+                                <img class="inline-block h-10 w-10 rounded-full ring-2 ring-primary" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&q=80" alt="Customer photo 2">
+                                <img class="inline-block h-10 w-10 rounded-full ring-2 ring-primary" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop&q=80" alt="Customer photo 3">
+                            </div>
+                            <p class="mt-3 text-sm text-secondary/70">Trusted by over <span class="font-bold text-secondary">50,000 women</span> worldwide</p>
+                        </div>
+                    </div>
+                    <div class="relative" data-aos="fade-left" data-aos-delay="200">
+                        <div class="aspect-w-4 aspect-h-5">
+                            <img class="rounded-3xl object-cover shadow-2xl shadow-accent/10" src="https://images.unsplash.com/photo-1617051032514-d7554b529a6f?w=800&h=1000&fit=crop&q=80" alt="Woman wearing elegant and comfortable lingerie">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scrolling Marquee Strip -->
+        <section class="py-12 bg-secondary/5 overflow-hidden">
+            <div class="relative flex">
+                <div class="scrolling-wrapper flex whitespace-nowrap">
+                    <div class="flex items-center text-xl font-medium text-secondary/60 animate-scroll">
+                        <span class="mx-8">Unmatched Comfort</span>
+                        <span class="text-accent mx-8">&bull;</span>
+                        <span class="mx-8">Ethical Materials</span>
+                        <span class="text-accent mx-8">&bull;</span>
+                        <span class="mx-8">Inclusive Sizing</span>
+                        <span class="text-accent mx-8">&bull;</span>
+                        <span class="mx-8">Designed By Women, For Women</span>
+                        <span class="text-accent mx-8">&bull;</span>
+                        <span class="mx-8">Free Returns</span>
+                        <span class="text-accent mx-8">&bull;</span>
+                    </div>
+                    <div class="flex items-center text-xl font-medium text-secondary/60 animate-scroll" aria-hidden="true">
+                        <span class="mx-8">Unmatched Comfort</span>
+                        <span class="text-accent mx-8">&bull;</span>
+                        <span class="mx-8">Ethical Materials</span>
+                        <span class="text-accent mx-8">&bull;</span>
+                        <span class="mx-8">Inclusive Sizing</span>
+                        <span class="text-accent mx-8">&bull;</span>
+                        <span class="mx-8">Designed By Women, For Women</span>
+                        <span class="text-accent mx-8">&bull;</span>
+                        <span class="mx-8">Free Returns</span>
+                        <span class="text-accent mx-8">&bull;</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Features/Benefits Section -->
+        <section id="features" class="py-24 md:py-32">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center" data-aos="fade-up">
+                    <p class="text-accent font-semibold">Why Aura</p>
+                    <h2 class="font-heading section-heading mt-2">Crafted for your everyday.</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-lg text-secondary/80">We believe intimates should be the most comfortable thing you own. That's why we obsess over every detail.</p>
+                </div>
+                <div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-10">
+                    <div class="card-hover bg-white/50 p-8 rounded-2xl text-center" data-aos="fade-up" data-aos-delay="100">
+                        <div class="inline-block bg-accent/10 p-4 rounded-xl">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold mt-6">Second-Skin Comfort</h3>
+                        <p class="mt-2 text-secondary/70">Our signature micro-modal fabric is buttery-soft, breathable, and feels like you're wearing nothing at all.</p>
+                    </div>
+                    <div class="card-hover bg-white/50 p-8 rounded-2xl text-center" data-aos="fade-up" data-aos-delay="200">
+                        <div class="inline-block bg-accent/10 p-4 rounded-xl">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v.01M12 6v-1m0-1V4m0 2.01M12 18v-2m0-2v-2m0-2v-2m0-2V8m0 0h.01M12 5h.01M12 19h.01M12 4h.01M12 20h.01M12 3h.01M12 21h.01M12 8a2 2 0 100-4 2 2 0 000 4zm0 11a2 2 0 100-4 2 2 0 000 4z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold mt-6">Inclusive by Design</h3>
+                        <p class="mt-2 text-secondary/70">From A to H cups and XS to 4XL bands, we celebrate all bodies with a fit that's both supportive and flattering.</p>
+                    </div>
+                    <div class="card-hover bg-white/50 p-8 rounded-2xl text-center" data-aos="fade-up" data-aos-delay="300">
+                        <div class="inline-block bg-accent/10 p-4 rounded-xl">
+                           <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                           </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold mt-6">Sustainable Style</h3>
+                        <p class="mt-2 text-secondary/70">We use TENCEL™ Modal fibers sourced from sustainable forests, so you can feel good about what you wear.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Showcase Section -->
+        <section id="collection" class="py-24 md:py-32 bg-white/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center" data-aos="fade-up">
+                    <p class="text-accent font-semibold">Our Collection</p>
+                    <h2 class="font-heading section-heading mt-2">Meet your new favorites.</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-lg text-secondary/80">Designed to be worn and loved, day in and day out.</p>
+                </div>
+                <div class="mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <div class="group" data-aos="fade-up" data-aos-delay="100">
+                        <div class="overflow-hidden rounded-2xl">
+                            <img class="w-full h-auto object-cover aspect-[4/5] group-hover:scale-105 transition-transform duration-500" src="https://images.unsplash.com/photo-1585148702307-5539955746b9?w=800&h=1000&fit=crop&q=80" alt="The Cloud-Soft Plunge Bra in a soft pink color">
+                        </div>
+                        <div class="mt-4 text-center">
+                            <h3 class="font-serif text-2xl">The Cloud-Soft Plunge Bra</h3>
+                            <p class="mt-1 text-secondary/70">Invisible support, unbelievable softness.</p>
+                            <p class="mt-2 font-bold text-lg">$68.00</p>
+                        </div>
+                    </div>
+                    <div class="group" data-aos="fade-up" data-aos-delay="200">
+                        <div class="overflow-hidden rounded-2xl">
+                            <img class="w-full h-auto object-cover aspect-[4/5] group-hover:scale-105 transition-transform duration-500" src="https://images.unsplash.com/photo-1621263159994-a1f9a24f0c62?w=800&h=1000&fit=crop&q=80" alt="The Everyday Seamless Brief in a neutral tone">
+                        </div>
+                        <div class="mt-4 text-center">
+                            <h3 class="font-serif text-2xl">The Everyday Seamless Brief</h3>
+                            <p class="mt-1 text-secondary/70">No lines, no dig, just pure comfort.</p>
+                            <p class="mt-2 font-bold text-lg">$22.00</p>
+                        </div>
+                    </div>
+                    <div class="group" data-aos="fade-up" data-aos-delay="300">
+                        <div class="overflow-hidden rounded-2xl">
+                            <img class="w-full h-auto object-cover aspect-[4/5] group-hover:scale-105 transition-transform duration-500" src="https://images.unsplash.com/photo-1601049183537-3312678c43a2?w=800&h=1000&fit=crop&q=80" alt="The Weekend Bralette in a comfortable, relaxed style">
+                        </div>
+                        <div class="mt-4 text-center">
+                            <h3 class="font-serif text-2xl">The Weekend Bralette</h3>
+                            <p class="mt-1 text-secondary/70">Your go-to for lounging and living.</p>
+                            <p class="mt-2 font-bold text-lg">$45.00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats/Social Proof Bar -->
+        <section class="py-20 bg-secondary text-primary">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div data-aos="fade-up">
+                        <p class="font-heading text-4xl md:text-5xl font-bold gradient-text">50,000+</p>
+                        <p class="mt-2 text-primary/80">Happy Customers</p>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="100">
+                        <p class="font-heading text-4xl md:text-5xl font-bold gradient-text">4.9/5</p>
+                        <p class="mt-2 text-primary/80">Average Rating</p>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="200">
+                        <p class="font-heading text-4xl md:text-5xl font-bold gradient-text">25+</p>
+                        <p class="mt-2 text-primary/80">Inclusive Sizes</p>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="300">
+                        <p class="font-heading text-4xl md:text-5xl font-bold gradient-text">100%</p>
+                        <p class="mt-2 text-primary/80">Carbon Neutral</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="reviews" class="py-24 md:py-32">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center" data-aos="fade-up">
+                    <p class="text-accent font-semibold">From Our Community</p>
+                    <h2 class="font-heading section-heading mt-2">Don't just take our word.</h2>
+                </div>
+                <div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="card-hover bg-white/50 p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex text-accent">
+                            <!-- Star SVGs -->
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                        </div>
+                        <blockquote class="mt-4 text-lg">"I've finally found a bra I forget I'm even wearing. The fabric is a dream and the fit is absolutely perfect. I'm a customer for life!"</blockquote>
+                        <p class="mt-6 font-semibold">- Sarah J.</p>
+                    </div>
+                    <div class="card-hover bg-white/50 p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex text-accent">
+                            <!-- Star SVGs -->
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                        </div>
+                        <blockquote class="mt-4 text-lg">"As a plus-size woman, finding bras that are both supportive and beautiful is a struggle. Aura nails it. I feel so confident and comfortable."</blockquote>
+                        <p class="mt-6 font-semibold">- Maria R.</p>
+                    </div>
+                    <div class="card-hover bg-white/50 p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="300">
+                        <div class="flex text-accent">
+                            <!-- Star SVGs -->
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                        </div>
+                        <blockquote class="mt-4 text-lg">"My order arrived beautifully packaged, the materials feel so high-end, and everything fits perfectly. The online fit quiz was spot on."</blockquote>
+                        <p class="mt-6 font-semibold">- Chloe B.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section id="cta" class="relative py-24 md:py-32 bg-secondary overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <div class="absolute top-1/2 left-1/4 w-96 h-96 bg-accent/20 rounded-full filter blur-3xl opacity-50 animate-blob"></div>
+                <div class="absolute top-1/4 right-1/4 w-96 h-96 bg-primary/20 rounded-full filter blur-3xl opacity-50 animate-blob animation-delay-2000"></div>
+            </div>
+            <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+                <h2 class="font-heading section-heading text-primary">Find your perfect match today.</h2>
+                <p class="mt-4 text-lg text-primary/80">You deserve intimates that make you feel incredible. Explore our collection and experience the Aura difference.</p>
+                <div class="mt-10">
+                    <a href="https://your-payment-link.com" target="_blank" class="shimmer-button inline-block bg-accent text-primary px-12 py-5 rounded-full font-bold text-xl transition-transform duration-300 hover:scale-105 shadow-2xl shadow-accent/20">
+                        Shop The Collection Now
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Accordion -->
+        <section id="faq" class="py-24 md:py-32">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center" data-aos="fade-up">
+                    <p class="text-accent font-semibold">Need Help?</p>
+                    <h2 class="font-heading section-heading mt-2">Frequently Asked Questions</h2>
+                </div>
+                <div class="mt-12 space-y-4" data-aos="fade-up" data-aos-delay="100">
+                    <details class="group bg-white/40 p-6 rounded-2xl">
+                        <summary class="flex items-center justify-between cursor-pointer">
+                            <h3 class="font-serif text-xl font-medium">How do I find my perfect size?</h3>
+                            <span class="plus-icon text-accent transition-transform duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+                            </span>
+                        </summary>
+                        <p class="mt-4 text-secondary/80">We recommend using our online Fit Quiz! It takes just two minutes and uses your measurements and preferences to recommend the perfect size and style for your body. You can also consult our detailed size chart on each product page.</p>
+                    </details>
+                    <details class="group bg-white/40 p-6 rounded-2xl">
+                        <summary class="flex items-center justify-between cursor-pointer">
+                            <h3 class="font-serif text-xl font-medium">What is your return policy?</h3>
+                            <span class="plus-icon text-accent transition-transform duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+                            </span>
+                        </summary>
+                        <p class="mt-4 text-secondary/80">We offer free returns and exchanges within 30 days of purchase. Items must be unworn, unwashed, and with original tags attached. We want you to be completely happy with your Aura intimates, so please don't hesitate to reach out if your fit isn't perfect.</p>
+                    </details>
+                    <details class="group bg-white/40 p-6 rounded-2xl">
+                        <summary class="flex items-center justify-between cursor-pointer">
+                            <h3 class="font-serif text-xl font-medium">How should I care for my intimates?</h3>
+                            <span class="plus-icon text-accent transition-transform duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+                            </span>
+                        </summary>
+                        <p class="mt-4 text-secondary/80">To keep your pieces looking and feeling their best, we recommend hand washing in cold water with a gentle detergent. Lay flat to dry. Avoid using a machine dryer, as high heat can damage the delicate fabrics and elastic.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white/40">
+        <div class="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <h3 class="font-serif text-2xl font-bold">Aura Intimates</h3>
+                    <p class="mt-2 text-secondary/70 max-w-sm">Comfort-first intimates designed for the modern woman. Ethically made, inclusively sized.</p>
+                    <div class="mt-6 flex space-x-6">
+                        <a href="#" class="text-secondary/60 hover:text-accent transition-colors">
+                            <span class="sr-only">Instagram</span>
+                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.024.06 1.378.06 3.808s-.012 2.784-.06 3.808c-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.024.048-1.378.06-3.808.06s-2.784-.012-3.808-.06c-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.048-1.024-.06-1.378-.06-3.808s.012-2.784.06-3.808c.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 016.343 2.525c.636-.247 1.363-.416 2.427-.465C9.793 2.013 10.147 2 12.315 2zm-1.161 1.545c-2.32.048-2.61.01-3.638.06-1.01.048-1.597.2-1.995.362-.504.205-.884.445-1.272.834-.39.39-.63.77-.834 1.272-.163.4-.315.986-.363 1.995-.05 1.028-.013 1.318-.06 3.638s.04 2.61.06 3.638c.048 1.01.2 1.597.362 1.995.205.504.445.884.834 1.272.39.39.77.63 1.272.834.4.163.986.315 1.995.363 1.028.05 1.318.013 3.638.06s2.61-.04 3.638-.06c1.01-.048 1.597-.2 1.995-.362.504-.205.884-.445 1.272-.834.39-.39.63-.77.834-1.272.163-.4.315-.986.363-1.995.05-1.028.013-1.318.06-3.638s-.04-2.61-.06-3.638c-.048-1.01

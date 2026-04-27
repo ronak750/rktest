@@ -1,0 +1,126 @@
+/* GrapesJS Dark Theme Overrides */
+.gjs-one-bg {
+  background-color: #18181b !important;
+}
+
+.gjs-two-color {
+  color: #a1a1aa !important;
+}
+
+.gjs-three-bg {
+  background-color: #27272a !important;
+}
+
+.gjs-four-color,
+.gjs-four-color-h:hover {
+  color: #818cf8 !important;
+}
+
+.gjs-cv-canvas {
+  background-color: #27272a !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.gjs-frame-wrapper {
+  padding: 20px !important;
+}
+
+/* Panels */
+.gjs-pn-panel {
+  background-color: #18181b !important;
+  border-color: #27272a !important;
+}
+
+.gjs-pn-views-container {
+  background-color: #18181b !important;
+  border-left: 1px solid #27272a !important;
+}
+
+.gjs-pn-views {
+  border-bottom: 1px solid #27272a !important;
+}
+
+/* Blocks */
+.gjs-block {
+  background-color: #27272a !important;
+  border: 1px solid #3f3f46 !important;
+  border-radius: 8px !important;
+  color: #a1a1aa !important;
+}
+
+.gjs-block:hover {
+  border-color: #818cf8 !important;
+}
+
+/* Selected element highlight */
+.gjs-selected {
+  outline: 2px solid #818cf8 !important;
+  outline-offset: -2px;
+}
+
+/* RTE */
+.gjs-rte-toolbar {
+  background-color: #18181b !important;
+  border: 1px solid #27272a !important;
+  border-radius: 8px !important;
+}
+
+/* Style manager */
+.gjs-sm-sector-title {
+  background-color: #27272a !important;
+  border-color: #3f3f46 !important;
+  color: #e4e4e7 !important;
+}
+
+.gjs-field {
+  background-color: #27272a !important;
+  border-color: #3f3f46 !important;
+  color: #e4e4e7 !important;
+}
+
+.gjs-field input,
+.gjs-field select,
+.gjs-field textarea {
+  color: #e4e4e7 !important;
+}
+
+/* Layer manager */
+.gjs-layer-name {
+  color: #a1a1aa !important;
+}
+
+.gjs-layers .gjs-layer.gjs-selected .gjs-layer-title {
+  background-color: rgba(129, 140, 248, 0.15) !important;
+}
+
+/* Toolbar */
+.gjs-toolbar {
+  background-color: #18181b !important;
+  border-radius: 8px !important;
+  border: 1px solid #27272a !important;
+}
+
+.gjs-toolbar-item {
+  color: #a1a1aa !important;
+}
+
+.gjs-toolbar-item:hover {
+  color: #818cf8 !important;
+}
+
+/* Resizer */
+.gjs-resizer-h {
+  border-color: #818cf8 !important;
+}
+
+/* Scrollbar inside GrapesJS */
+.gjs-pn-views-container::-webkit-scrollbar {
+  width: 4px;
+}
+
+.gjs-pn-views-container::-webkit-scrollbar-thumb {
+  background-color: #3f3f46;
+  border-radius: 2px;
+}
